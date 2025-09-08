@@ -1,17 +1,26 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card } from "@/components/ui/card"
-import { Avatar } from "@/components/ui/avatar"
-import { Send, Bot, User, Sparkles, ExternalLink, Eye, EyeOff } from "lucide-react"
-import { useChat } from "@/hook/useChat"
-import useHtmlPreview from "@/hook/useHtml"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
+import {
+  Send,
+  Bot,
+  User,
+  Sparkles,
+  ExternalLink,
+  Eye,
+  EyeOff,
+} from "lucide-react";
+import { useChat } from "@/hook/useChat";
+import useHtmlPreview from "@/hook/useHtml";
 
 export default function ChatInterface() {
-  const { messages, inputValue, setInputValue, isTyping, handleSendMessage } = useChat()
-  const { generatedCode, showPreview, setShowPreview, handleOpenInNewTab } = useHtmlPreview(messages)
+  const { messages, inputValue, setInputValue, isTyping, handleSendMessage } =
+    useChat();
+  const { generatedCode, showPreview, setShowPreview, handleOpenInNewTab } =
+    useHtmlPreview(messages);
 
   return (
     <div className="flex h-screen bg-white  overflow-hidden">
@@ -20,7 +29,9 @@ export default function ChatInterface() {
           {/* Preview Header */}
           <div className="p-4 bg-white">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-800">Live Preview</h2>
+              <h2 className="text-lg font-semibold text-slate-800">
+                Live Preview
+              </h2>
               <div className="flex items-center gap-2">
                 <Button
                   onClick={handleOpenInNewTab}
@@ -50,7 +61,9 @@ export default function ChatInterface() {
       )}
 
       <div
-        className={`flex flex-col overflow-hidden ${showPreview && generatedCode ? "w-1/2" : "w-full"} transition-all duration-300`}
+        className={`flex flex-col overflow-hidden ${
+          showPreview && generatedCode ? "w-1/2" : "w-full"
+        } transition-all duration-300`}
       >
         {/* Header */}
         <div className="flex-shrink-0 p-6 bg-white flex items-center justify-between">
@@ -59,8 +72,12 @@ export default function ChatInterface() {
               <Bot className="h-7 w-7" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">Paika Gen</h1>
-              <p className="text-sm text-slate-500 font-medium">Your AI assistant</p>
+              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
+                Paika Gen
+              </h1>
+              <p className="text-sm text-slate-500 font-medium">
+                Your AI assistant
+              </p>
             </div>
           </div>
 
@@ -72,14 +89,20 @@ export default function ChatInterface() {
                 size="sm"
                 className="flex items-center gap-2"
               >
-                {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPreview ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
                 {showPreview ? "Hide Preview" : "Show Preview"}
               </Button>
             )}
 
             <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 rounded-full">
               <Sparkles className="h-4 w-4 text-emerald-500" />
-              <span className="text-sm font-medium text-emerald-600">Online</span>
+              <span className="text-sm font-medium text-emerald-600">
+                Online
+              </span>
             </div>
           </div>
         </div>
@@ -92,9 +115,12 @@ export default function ChatInterface() {
               <div className="p-8 bg-gradient-to-br from-purple-100 to-purple-50 rounded-3xl mb-6">
                 <Bot className="h-16 w-16 text-purple-500 mx-auto" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-700 mb-3 tracking-tight">Welcome to Paika Gen</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-3 tracking-tight">
+                Welcome to Paika Gen
+              </h3>
               <p className="max-w-md text-slate-500 text-lg leading-relaxed">
-                Ask me anything and I'll do my best to assist you with intelligent responses!
+                Ask me anything and I&apos;ll do my best to assist you with
+                intelligent responses!
               </p>
             </div>
           )}
@@ -178,9 +204,9 @@ export default function ChatInterface() {
         <div className="flex-shrink-0 p-6 bg-white">
           <form
             onSubmit={(e) => {
-              e.preventDefault()
-              handleSendMessage(inputValue)
-              setInputValue("")
+              e.preventDefault();
+              handleSendMessage(inputValue);
+              setInputValue("");
             }}
             className="flex gap-4 items-center max-w-4xl mx-auto"
           >
@@ -205,5 +231,5 @@ export default function ChatInterface() {
         </div>
       </div>
     </div>
-  )
+  );
 }

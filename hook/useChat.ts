@@ -1,13 +1,5 @@
-
 import { useState } from "react";
-
-export interface Message {
-  id: number;
-  content: string;
-  sender: "user" | "bot";
-  role: "user" | "assistant";
-  timestamp: Date;
-}
+import { Message } from "@/types";
 
 export function useChat() {
   const [messages, setMessages] = useState<Message[]>([]);
